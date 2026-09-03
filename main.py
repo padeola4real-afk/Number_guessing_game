@@ -1,15 +1,25 @@
 from random import randint
-from utils import get_guess, show_feedback, calculate_score
+from utils import get_guess, show_feedback, calculate_score, get_hint
 
 def main():
     print("welcome to Number guessing game")
+    print()
 
     choice_lower = ""    
     while choice_lower != "n":
 
-        play_range, max_attempts, score_multiplier = select_difficulty() 
+        player_mode = playing_mode()
 
-        result = play_round(play_range, max_attempts)
+        if player_mode == 2 :
+
+            result = dual_play_round()
+            score_multiplier = 150
+        
+        else:
+
+            play_range, max_attempts, score_multiplier = select_difficulty() 
+
+            result = play_round(play_range, max_attempts)
 
         print(show_summary(result, score_multiplier))
         print()
@@ -19,6 +29,39 @@ def main():
     print("See you soon")
 
 
+
+
+def dual_play_round():
+ 
+    secret_number = input("Player 1 should enter a secret number ")
+    print()
+
+    play_range = input("Player 1 should define play range")
+    print()
+
+    max_attempts = input("what is the maximum attempts for this round")
+    print()
+
+
+
+
+
+
+def playing_mode():
+
+    while True:
+
+        palyer_mode = input("1. Single Player \n2. Dual Player ")
+        print()
+
+        try:
+            palyer_mode = int(palyer_mode)
+        except ValueError:
+            print("Invalid selection \nChoose again ")
+            print()
+
+        if palyer_mode in [1, 2] :
+            return palyer_mode
 
 
 
@@ -69,11 +112,13 @@ def play_round(play_range, max_attempts):
     won = False 
     secret_number = randint(1, play_range)
 
-    print(f"I am thinking of a number between 1 to {play_range}\n")
+
+    hint = get_hint(secret_number)
+    print(f"{hint}  {play_range} \n")
 
     while attempt_used < max_attempts and not won:
 
-        guessed_number = get_guess()
+        guessed_number = get_guess(play_range)
         attempt_used += 1
 
         if guessed_number == secret_number:
